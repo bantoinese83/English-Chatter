@@ -83,8 +83,8 @@ export default function AdminPage() {
   if (!token) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="w-full max-w-sm space-y-6 rounded-xl border border-zinc-800 bg-zinc-900/50 p-8">
-          <h1 className="text-xl font-semibold text-white">Admin Login</h1>
+        <div className="w-full max-w-sm space-y-6 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-8">
+          <h1 className="font-display text-xl font-semibold text-white">Admin Login</h1>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <Label htmlFor="password">Password</Label>
@@ -100,7 +100,7 @@ export default function AdminPage() {
             {authError && (
               <p className="text-sm text-red-400">{authError}</p>
             )}
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full bg-emerald-500 text-emerald-950 hover:bg-emerald-400" disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Login"}
             </Button>
           </form>
@@ -121,7 +121,7 @@ export default function AdminPage() {
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-white">
+            <h1 className="font-display text-2xl font-semibold text-white">
               Admin Dashboard
             </h1>
             <p className="mt-1 text-sm text-zinc-400">
@@ -140,10 +140,10 @@ export default function AdminPage() {
 
         {dataLoading ? (
           <div className="mt-12 flex justify-center">
-            <Loader2 className="h-8 w-8 animate-spin text-accent" />
+            <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
           </div>
         ) : (
-          <div className="mt-8 overflow-x-auto rounded-xl border border-zinc-800">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-zinc-800/80">
             <table className="w-full min-w-[600px]">
               <thead>
                 <tr className="border-b border-zinc-800 bg-zinc-900/50">
@@ -186,7 +186,7 @@ export default function AdminPage() {
                       <span
                         className={
                           row.recording_status === "complete"
-                            ? "text-accent"
+                            ? "text-emerald-400"
                             : "text-zinc-500"
                         }
                       >
@@ -197,7 +197,7 @@ export default function AdminPage() {
                       <span
                         className={
                           row.report_status === "available"
-                            ? "text-accent"
+                            ? "text-emerald-400"
                             : "text-zinc-500"
                         }
                       >

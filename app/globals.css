@@ -1,32 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
+  --background: #050506;
   --foreground: #fafafa;
   --muted: #71717a;
   --muted-foreground: #a1a1aa;
-  --accent: #22c55e;
-  --accent-foreground: #052e16;
+  --accent: #10b981;
+  --accent-foreground: #022c22;
+  --accent-muted: rgba(16, 185, 129, 0.15);
   --border: #27272a;
-  --card: #18181b;
-  --ring: #22c55e;
+  --card: #0c0c0e;
+  --card-hover: #111113;
+  --ring: #10b981;
   --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(99, 102, 241, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(16, 185, 129, 0.06), transparent);
+  --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent: #22c55e;
-  --color-accent-foreground: #052e16;
+  --color-accent: #10b981;
+  --color-accent-foreground: #022c22;
   --color-muted: #71717a;
-  --color-ring: #22c55e;
+  --color-ring: #10b981;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-outfit);
   --radius-lg: 0.75rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fade-in 0.5s ease-out 0.1s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fade-in 0.5s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-3 {
+  animation: fade-in 0.5s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-outfit), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Glass card effect */
+.glass-card {
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { createServiceClient } from "@/lib/supabase/server";
+import { ArrowLeft, Download, CheckCircle2, Target, BookOpen } from "lucide-react";
 
 export default async function ReportPage({
   params,
@@ -39,7 +40,9 @@ export default async function ReportPage({
     notFound();
   }
 
-  const registration = (data.recordings as { registrations: { child_name: string } | null })?.registrations;
+  const registration = (data.recordings as {
+    registrations: { child_name: string } | null;
+  })?.registrations;
   const studentName = registration?.child_name ?? "Student";
   const date = new Date(data.created_at).toLocaleDateString("en-US", {
     year: "numeric",
@@ -48,45 +51,73 @@ export default async function ReportPage({
   });
 
   const scores = [
-    { label: "Pronunciation Clarity", value: data.pronunciation_score ?? 0 },
-    { label: "Fluency", value: data.fluency_score ?? 0 },
-    { label: "Speaking Confidence", value: data.confidence_score ?? 0 },
-    { label: "Listening / Response", value: data.listening_score ?? 0 },
+    {
+      label: "Pronunciation Clarity",
+      value: data.pronunciation_score ?? 0,
+      icon: CheckCircle2,
+    },
+    { label: "Fluency", value: data.fluency_score ?? 0, icon: BookOpen },
+    {
+      label: "Speaking Confidence",
+      value: data.confidence_score ?? 0,
+      icon: Target,
+    },
+    {
+      label: "Listening / Response",
+      value: data.listening_score ?? 0,
+      icon: CheckCircle2,
+    },
   ];
+
+  const getScoreColor = (value: number) => {
+    if (value >= 80) return "text-emerald-400";
+    if (value >= 60) return "text-amber-400";
+    return "text-zinc-400";
+  };
 
   return (
     <div className="min-h-screen">
-      <div className="mx-auto max-w-2xl px-6 py-12">
+      <div className="mx-auto max-w-2xl px-6 py-12 md:py-20">
         <Link
           href="/"
-          className="text-sm text-zinc-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
         >
-          ← Back to home
+          <ArrowLeft className="h-4 w-4" />
+          Back to home
         </Link>
 
-        <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/50 p-8">
-          <h1 className="text-2xl font-semibold text-white">
-            Speech Assessment Report
-          </h1>
-          <p className="mt-2 text-zinc-400">
-            {studentName} • {date}
-          </p>
+        <div className="mt-10 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-8 md:p-10">
+          <div className="flex flex-col gap-1">
+            <h1 className="font-display text-2xl font-semibold text-white md:text-3xl">
+              Speech Assessment Report
+            </h1>
+            <p className="text-zinc-400">
+              {studentName} • {date}
+            </p>
+          </div>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <h2 className="text-lg font-medium text-white">Skill Scores</h2>
-            <div className="mt-4 space-y-4">
+            <div className="mt-6 space-y-6">
               {scores.map((s) => (
                 <div key={s.label}>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-zinc-400">{s.label}</span>
-                    <span className="font-medium text-white">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-2 text-zinc-400">
+                      <s.icon className="h-4 w-4 text-emerald-500/70" />
+                      {s.label}
+                    </span>
+                    <span
+                      className={`font-semibold ${getScoreColor(s.value)}`}
+                    >
                       {Math.round(s.value)}%
                     </span>
                   </div>
-                  <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+                  <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
                     <div
-                      className="h-full rounded-full bg-accent"
-                      style={{ width: `${Math.min(100, Math.max(0, s.value))}%` }}
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-700"
+                      style={{
+                        width: `${Math.min(100, Math.max(0, s.value))}%`,
+                      }}
                     />
                   </div>
                 </div>
@@ -94,38 +125,52 @@ export default async function ReportPage({
             </div>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <h2 className="text-lg font-medium text-white">Strengths</h2>
-            <ul className="mt-2 list-inside list-disc space-y-1 text-zinc-300">
+            <ul className="mt-3 space-y-2">
               {(data.strengths ?? []).map((s, i) => (
-                <li key={i}>{s}</li>
+                <li
+                  key={i}
+                  className="flex items-start gap-2 text-zinc-300"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500/80" />
+                  {s}
+                </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <h2 className="text-lg font-medium text-white">
               Areas for Improvement
             </h2>
-            <ul className="mt-2 list-inside list-disc space-y-1 text-zinc-300">
+            <ul className="mt-3 space-y-2">
               {(data.improvements ?? []).map((s, i) => (
-                <li key={i}>{s}</li>
+                <li key={i} className="flex items-start gap-2 text-zinc-300">
+                  <Target className="mt-0.5 h-4 w-4 shrink-0 text-amber-500/80" />
+                  {s}
+                </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <h2 className="text-lg font-medium text-white">
               Recommended Learning Plan
             </h2>
-            <p className="mt-2 text-zinc-400 leading-relaxed">
+            <p className="mt-3 leading-relaxed text-zinc-400">
               {data.learning_plan}
             </p>
           </div>
 
-          <div className="mt-10">
-            <Button asChild size="lg" className="gap-2">
+          <div className="mt-12">
+            <Button
+              asChild
+              size="lg"
+              className="gap-2 bg-emerald-500 text-emerald-950 hover:bg-emerald-400"
+            >
               <a href={`/api/reports/${id}/pdf`} download>
+                <Download className="h-4 w-4" />
                 Download PDF Report
               </a>
             </Button>

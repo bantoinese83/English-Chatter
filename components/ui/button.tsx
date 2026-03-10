@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-accent text-accent-foreground hover:bg-accent/90",
+          "bg-emerald-500 text-emerald-950 hover:bg-emerald-400 shadow-sm",
         secondary:
           "bg-zinc-800 text-zinc-100 hover:bg-zinc-700",
         outline:
-          "border border-zinc-700 bg-transparent hover:bg-zinc-800",
-        ghost: "hover:bg-zinc-800",
-        link: "text-accent underline-offset-4 hover:underline",
+          "border border-zinc-600/80 bg-transparent hover:bg-zinc-800/50 hover:border-zinc-500",
+        ghost: "hover:bg-zinc-800/50",
+        link: "text-emerald-400 underline-offset-4 hover:text-emerald-300 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",
