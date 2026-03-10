@@ -1,0 +1,79 @@
+import { NextResponse } from "next/server";
+import { createServiceClient } from "@/lib/supabase/server";
+import { ReportDocument } from "@/lib/pdf-generator";
+import { renderToBuffer } from "@react-pdf/renderer";
+import React from "react";
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+  const supabase = createServiceClient();
+
+  const { data, error } = await supabase
+    .from("assessments")
+    .select(
+      `
+      id,
+      pronunciation_score,
+      fluency_score,
+      confidence_score,
+      listening_score,
+      transcript,
+      strengths,
+      improvements,
+      learning_plan,
+      created_at,
+      recordings (
+        registrations (
+          child_name
+        )
+      )
+    `
+    )
+    .eq("id", id)
+    .single();
+
+  if (error || !data) {
+    return NextResponse.json(
+      { error: "Report not found" },
+      { status: 404 }
+    );
+  }
+
+  const registration = (data.recordings as { registrations: { child_name: string } | null })?.registrations;
+
+  const reportData = {
+    student_name: registration?.child_name ?? "Student",
+    assessment_date: data.created_at,
+    scores: {
+      pronunciationClarity: data.pronunciation_score ?? 0,
+      fluency: data.fluency_score ?? 0,
+      speakingConfidence: data.confidence_score ?? 0,
+      listeningResponse: data.listening_score ?? 0,
+    },
+    strengths: data.strengths ?? [],
+    improvements: data.improvements ?? [],
+    learning_plan: data.learning_plan ?? "",
+  };
+
+  try {
+    const buffer = await renderToBuffer(
+      React.createElement(ReportDocument, { data: reportData })
+    );
+
+    return new Response(buffer, {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="english-chatter-report-${id}.pdf"`,
+      },
+    });
+  } catch (err) {
+    console.error("PDF generation error:", err);
+    return NextResponse.json(
+      { error: "Failed to generate PDF" },
+      { status: 500 }
+    );
+  }
+}
