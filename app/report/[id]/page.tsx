@@ -40,10 +40,14 @@ export default async function ReportPage({
     notFound();
   }
 
-  const registration = (data.recordings as {
-    registrations: { child_name: string } | null;
-  })?.registrations;
-  const studentName = registration?.child_name ?? "Student";
+  type RecordingsRow =
+    | { registrations: { child_name: string } | { child_name: string }[] | null }
+    | null;
+  const recordings = data.recordings as RecordingsRow[] | RecordingsRow;
+  const record = Array.isArray(recordings) ? recordings[0] : recordings;
+  const reg = record?.registrations;
+  const studentName =
+    (Array.isArray(reg) ? reg[0]?.child_name : reg?.child_name) ?? "Student";
   const date = new Date(data.created_at).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -128,7 +132,7 @@ export default async function ReportPage({
           <div className="mt-10">
             <h2 className="text-lg font-medium text-white">Strengths</h2>
             <ul className="mt-3 space-y-2">
-              {(data.strengths ?? []).map((s, i) => (
+              {(data.strengths ?? []).map((s: string, i: number) => (
                 <li
                   key={i}
                   className="flex items-start gap-2 text-zinc-300"
@@ -145,7 +149,7 @@ export default async function ReportPage({
               Areas for Improvement
             </h2>
             <ul className="mt-3 space-y-2">
-              {(data.improvements ?? []).map((s, i) => (
+              {(data.improvements ?? []).map((s: string, i: number) => (
                 <li key={i} className="flex items-start gap-2 text-zinc-300">
                   <Target className="mt-0.5 h-4 w-4 shrink-0 text-amber-500/80" />
                   {s}

@@ -47,9 +47,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       if (React.isValidElement(child)) {
         return React.cloneElement(child as React.ReactElement<{ className?: string; ref?: React.Ref<unknown> }>, {
           className: cn(computedClassName, (child as React.ReactElement<{ className?: string }>).props?.className),
-          ref: (node: unknown) => {
-            if (typeof ref === "function") ref(node);
-            else if (ref) (ref as React.MutableRefObject<unknown>).current = node;
+          ref: (node: HTMLElement | null) => {
+            if (typeof ref === "function") ref(node as HTMLButtonElement);
+            else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node as HTMLButtonElement | null;
             const childRef = (child as React.ReactElement<{ ref?: React.Ref<unknown> }>).props?.ref;
             if (typeof childRef === "function") childRef(node);
             else if (childRef && typeof childRef === "object") (childRef as React.MutableRefObject<unknown>).current = node;

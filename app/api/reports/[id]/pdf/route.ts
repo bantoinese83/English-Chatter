@@ -42,10 +42,17 @@ export async function GET(
     );
   }
 
-  const registration = (data.recordings as { registrations: { child_name: string } | null })?.registrations;
+  type RecordingsRow =
+    | { registrations: { child_name: string } | { child_name: string }[] | null }
+    | null;
+  const recordings = data.recordings as RecordingsRow[] | RecordingsRow;
+  const record = Array.isArray(recordings) ? recordings[0] : recordings;
+  const reg = record?.registrations;
+  const studentName =
+    (Array.isArray(reg) ? reg[0]?.child_name : reg?.child_name) ?? "Student";
 
   const reportData = {
-    student_name: registration?.child_name ?? "Student",
+    student_name: studentName,
     assessment_date: data.created_at,
     scores: {
       pronunciationClarity: data.pronunciation_score ?? 0,
@@ -59,11 +66,15 @@ export async function GET(
   };
 
   try {
-    const buffer = await renderToBuffer(
-      React.createElement(ReportDocument, { data: reportData })
-    );
+    const doc = React.createElement(ReportDocument, { data: reportData });
+    // @react-pdf/renderer expects DocumentProps at root; ReportDocument wraps Document
+    const buffer = await renderToBuffer(doc as Parameters<typeof renderToBuffer>[0]);
+    const body =
+      buffer instanceof Uint8Array
+        ? buffer
+        : new Uint8Array(buffer as ArrayBuffer);
 
-    return new Response(buffer, {
+    return new Response(body as BodyInit, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="english-chatter-report-${id}.pdf"`,

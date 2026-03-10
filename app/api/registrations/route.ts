@@ -9,7 +9,7 @@ export async function POST(request: Request) {
 
     if (!parsed.success) {
       const details: Record<string, string> = {};
-      parsed.error.errors.forEach((err) => {
+      parsed.error.issues.forEach((err) => {
         const path = err.path[0] as string;
         if (path) details[path] = err.message;
       });

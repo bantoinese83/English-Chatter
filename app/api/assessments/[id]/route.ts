@@ -40,8 +40,14 @@ export async function GET(
     );
   }
 
-  const registration = (data.recordings as { registrations: { child_name: string } | null })?.registrations;
-  const studentName = registration?.child_name ?? "Student";
+  type RecordingsRow =
+    | { registrations: { child_name: string } | { child_name: string }[] | null }
+    | null;
+  const recordings = data.recordings as RecordingsRow[] | RecordingsRow;
+  const record = Array.isArray(recordings) ? recordings[0] : recordings;
+  const reg = record?.registrations;
+  const studentName =
+    (Array.isArray(reg) ? reg[0]?.child_name : reg?.child_name) ?? "Student";
 
   return NextResponse.json({
     id: data.id,

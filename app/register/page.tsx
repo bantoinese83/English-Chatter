@@ -41,7 +41,7 @@ export default function RegisterPage() {
     const parsed = registrationSchema.safeParse(data);
     if (!parsed.success) {
       const errors: Record<string, string> = {};
-      parsed.error.errors.forEach((err) => {
+      parsed.error.issues.forEach((err) => {
         const path = err.path[0] as string;
         if (path) errors[path] = err.message;
       });
