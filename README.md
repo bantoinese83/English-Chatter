@@ -1,9 +1,15 @@
 # English Chatter — AI Speech Assessment MVP
 
+[![GitHub](https://img.shields.io/badge/GitHub-English%20Chatter-181717?logo=github)](https://github.com/bantoinese83/English-Chatter)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 > A web-based platform for young English learners (ages 5–8) to receive AI-powered pronunciation assessment. Parents register their child, record speech samples, and receive a diagnostic report with a recommended learning plan.
 
 <p align="center">
-  <img src="./public/Screenshot%202026-03-09%20at%2010.44.46%20PM.png" alt="App Screenshot" width="700" />
+  <img src="./public/app-screenshot.png" alt="App Screenshot" width="700" />
 </p>
 
 ---
@@ -88,8 +94,8 @@ ai-speech-assessment/
 
 ```bash
 # 1. Clone & install
-git clone <repo-url>
-cd ai-speech-assessment
+git clone https://github.com/bantoinese83/English-Chatter.git
+cd English-Chatter
 npm install
 
 # 2. Configure environment
@@ -305,4 +311,4 @@ Send `Authorization: Bearer <ADMIN_PASSWORD>` header. In browser, use a tool lik
 
 ## License
 
-MIT
+[MIT](./LICENSE) — [English Chatter](https://github.com/bantoinese83/English-Chatter)
