@@ -47,9 +47,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ registration_id: data.id });
   } catch (err) {
     console.error("Registration error:", err);
-    return NextResponse.json(
-      { error: "Something went wrong" },
-      { status: 500 }
-    );
+    const message =
+      err instanceof Error && err.message.includes("Supabase is not configured")
+        ? "Service is not configured yet. Please try again later."
+        : "Something went wrong. Please try again.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

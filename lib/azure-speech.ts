@@ -3,16 +3,17 @@ import * as path from "path";
 import * as os from "os";
 import ffmpeg from "fluent-ffmpeg";
 
-// Use ffmpeg-static binary only if the path exists (avoids ENOENT when path is wrong e.g. /ROOT/...)
+// Use ffmpeg-static binary (required on Vercel; no system ffmpeg in serverless)
 try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports -- dynamic require for optional ffmpeg path
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- dynamic require so serverExternalPackages works
   const ffmpegStatic = require("ffmpeg-static");
-  const p = typeof ffmpegStatic === "string" ? ffmpegStatic : ffmpegStatic?.default;
-  if (p && fs.existsSync(p)) {
+  const p =
+    typeof ffmpegStatic === "string" ? ffmpegStatic : ffmpegStatic?.default;
+  if (p) {
     ffmpeg.setFfmpegPath(p);
   }
 } catch {
-  // ignore; fluent-ffmpeg will use system ffmpeg from PATH (e.g. brew install ffmpeg)
+  // Package not available; fluent-ffmpeg will use system ffmpeg from PATH (local dev)
 }
 
 export interface AzurePronunciationResult {

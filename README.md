@@ -126,6 +126,21 @@ Open **http://localhost:3000**
 
 \* Without Azure credentials, the app runs in **demo mode** with mock scores.
 
+### Deploy on Vercel
+
+For [Vercel](https://vercel.com), add the same variables in **Project → Settings → Environment Variables** (for Production, Preview, and Development if you use preview branches):
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `AZURE_SPEECH_KEY` (optional; demo mode if omitted)
+- `AZURE_SPEECH_REGION` (optional)
+- `ADMIN_PASSWORD` (optional)
+
+Redeploy after adding or changing variables. If registration returns *"Service is not configured yet"*, the Supabase env vars are missing or not applied to the deployment.
+
+**Note:** The recordings API uses `ffmpeg-static` to convert browser WebM to WAV. The binary is included via `outputFileTracingIncludes`. If you see *"Cannot find ffmpeg"*, ensure the deployment completed successfully and the function has sufficient memory (1024 MB is configured in `vercel.json`).
+
 ---
 
 ## Setup Guide
