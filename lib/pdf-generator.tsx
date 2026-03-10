@@ -65,6 +65,11 @@ const styles = StyleSheet.create({
   },
 });
 
+interface WordLevelItem {
+  word: string;
+  score: number;
+}
+
 interface ReportData {
   student_name: string;
   assessment_date: string;
@@ -77,6 +82,7 @@ interface ReportData {
   strengths: string[];
   improvements: string[];
   learning_plan: string;
+  word_level?: WordLevelItem[];
 }
 
 function ScoreBar({ label, value }: { label: string; value: number }) {
@@ -124,6 +130,19 @@ export function ReportDocument({ data }: { data: ReportData }) {
           <ScoreBar label="Speaking Confidence" value={data.scores.speakingConfidence ?? 0} />
           <ScoreBar label="Listening / Response" value={data.scores.listeningResponse ?? 0} />
         </View>
+
+        {data.word_level && data.word_level.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Word-by-word pronunciation</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+              {data.word_level.map((w, i) => (
+                <Text key={i} style={{ fontSize: 10, marginRight: 4 }}>
+                  {w.word} ({Math.round(w.score)}%)
+                </Text>
+              ))}
+            </View>
+          </View>
+        )}
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Strengths</Text>

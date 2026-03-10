@@ -27,6 +27,7 @@ export default async function ReportPage({
       learning_plan,
       created_at,
       recordings (
+        azure_raw_json,
         registrations (
           child_name
         )
@@ -41,7 +42,10 @@ export default async function ReportPage({
   }
 
   type RecordingsRow =
-    | { registrations: { child_name: string } | { child_name: string }[] | null }
+    | {
+        azure_raw_json?: unknown;
+        registrations: { child_name: string } | { child_name: string }[] | null;
+      }
     | null;
   const recordings = data.recordings as RecordingsRow[] | RecordingsRow;
   const record = Array.isArray(recordings) ? recordings[0] : recordings;
@@ -78,6 +82,18 @@ export default async function ReportPage({
     if (value >= 60) return "text-amber-400";
     return "text-zinc-400";
   };
+
+  type AzureWord = { Word?: string; AccuracyScore?: number; ErrorType?: string };
+  const azureRaw = record?.azure_raw_json as
+    | { NBest?: Array<{ Words?: AzureWord[] }> }
+    | null
+    | undefined;
+  const wordLevel =
+    azureRaw?.NBest?.[0]?.Words?.map((w) => ({
+      word: w.Word ?? "",
+      score: w.AccuracyScore ?? 0,
+      errorType: w.ErrorType,
+    })) ?? [];
 
   return (
     <div className="min-h-screen">
@@ -128,6 +144,45 @@ export default async function ReportPage({
               ))}
             </div>
           </div>
+
+          {wordLevel.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-lg font-medium text-white">
+                Word-by-word pronunciation
+              </h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                Each word is scored for clarity. Green: strong, amber: practice
+                more, gray: needs focus.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {wordLevel.map((w, i) => {
+                  const score = w.score;
+                  const colorClass =
+                    score >= 80
+                      ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
+                      : score >= 60
+                        ? "bg-amber-500/15 text-amber-400 border-amber-500/40"
+                        : "bg-zinc-700/50 text-zinc-400 border-zinc-600/50";
+                  return (
+                    <span
+                      key={i}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-sm font-medium ${colorClass}`}
+                      title={
+                        w.errorType
+                          ? `Score: ${Math.round(score)}% • ${w.errorType}`
+                          : `Score: ${Math.round(score)}%`
+                      }
+                    >
+                      {w.word}
+                      <span className="text-xs opacity-80">
+                        {Math.round(score)}%
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="mt-10">
             <h2 className="text-lg font-medium text-white">Strengths</h2>

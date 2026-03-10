@@ -26,6 +26,7 @@ export async function GET(
       learning_plan,
       created_at,
       recordings (
+        azure_raw_json,
         registrations (
           child_name
         )
@@ -43,13 +44,27 @@ export async function GET(
   }
 
   type RecordingsRow =
-    | { registrations: { child_name: string } | { child_name: string }[] | null }
+    | {
+        azure_raw_json?: unknown;
+        registrations: { child_name: string } | { child_name: string }[] | null;
+      }
     | null;
   const recordings = data.recordings as RecordingsRow[] | RecordingsRow;
   const record = Array.isArray(recordings) ? recordings[0] : recordings;
   const reg = record?.registrations;
   const studentName =
     (Array.isArray(reg) ? reg[0]?.child_name : reg?.child_name) ?? "Student";
+
+  type AzureWord = { Word?: string; AccuracyScore?: number; ErrorType?: string };
+  const azureRaw = record?.azure_raw_json as
+    | { NBest?: Array<{ Words?: AzureWord[] }> }
+    | null
+    | undefined;
+  const wordLevel =
+    azureRaw?.NBest?.[0]?.Words?.map((w) => ({
+      word: w.Word ?? "",
+      score: w.AccuracyScore ?? 0,
+    })) ?? [];
 
   const reportData = {
     student_name: studentName,
@@ -63,6 +78,7 @@ export async function GET(
     strengths: data.strengths ?? [],
     improvements: data.improvements ?? [],
     learning_plan: data.learning_plan ?? "",
+    word_level: wordLevel,
   };
 
   try {

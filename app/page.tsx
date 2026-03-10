@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { RegistrationForm } from "@/components/registration-form";
 import { ArrowRight, Mic, BookOpen, Users, Sparkles } from "lucide-react";
 
 export default function LandingPage() {
@@ -34,7 +35,7 @@ export default function LandingPage() {
               size="lg"
               className="gap-2 bg-emerald-500 text-emerald-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/25 transition-all hover:shadow-emerald-500/40 hover:-translate-y-0.5"
             >
-              <Link href="/register">
+              <Link href="#register">
                 Register for Seminar
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -120,32 +121,20 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Seminar CTA */}
-      <section className="border-t border-zinc-800/50">
+      {/* Embedded Registration Form */}
+      <section id="register" className="border-t border-zinc-800/50">
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
           <div className="rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-zinc-900/80 to-zinc-950/80 p-10 md:p-14">
-            <h2 className="font-display text-3xl font-semibold text-white md:text-4xl">
-              Join Our Seminar
-            </h2>
-            <p className="mt-4 max-w-xl text-zinc-400">
-              Be among the first 50–100 students to try English Chatter. Register
-              now to secure your spot.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button
-                asChild
-                size="lg"
-                className="gap-2 bg-emerald-500 text-emerald-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/25"
+            <RegistrationForm embedded />
+            <p className="mt-6 text-center text-sm text-zinc-500">
+              Prefer a full-page form?{" "}
+              <Link
+                href="/register"
+                className="text-emerald-400 hover:text-emerald-300 underline"
               >
-                <Link href="/register">
-                  Register Now
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/register">Go to Registration Form</Link>
-              </Button>
-            </div>
+                Open registration page
+              </Link>
+            </p>
           </div>
         </div>
       </section>
